@@ -7,7 +7,9 @@ ENTRYPOINT ["/bin/opm"]
 CMD ["serve", "/configs", "--cache-dir=/tmp/cache"]
 
 # For OpenShift versions >= 4.17, we ony want the yaml FBC
-COPY catalog/openshift-custom-metrics-autoscaler-operator/catalog.yaml /configs/openshift-custom-metrics-autoscaler-operator/
+# Copy the whole (YAML-only) package directory rather than just catalog.yaml: on OCP 5.x the
+# fbc-inject-lifecycle build task writes lifecycle.json into the COPY source directory.
+COPY catalog/openshift-custom-metrics-autoscaler-operator/ /configs/openshift-custom-metrics-autoscaler-operator/
 
 RUN ["/bin/opm", "serve", "/configs", "--cache-dir=/tmp/cache", "--cache-only"]
 
